@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ice Cream Delivery</title>
+<meta name="description" content="A small 2D driving game made in Unity. Pick up ice cream and deliver it to hungry monsters.">
+<style>
+  :root { --ink:#262626; --soft:#5c5c5c; --pink:#c2257f; --bg:#f6f8f2; --line:#d5dbcb; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:24px 16px 40px; }
+  h1 { margin:0; font-size:28px; line-height:1.2; }
+  p { margin:6px 0 16px; }
+  #stage { position:relative; width:100%; aspect-ratio:8/5; background:#262626; border-radius:8px; overflow:hidden; }
+  #unity-canvas { width:100%; height:100%; display:block; outline:none; }
+  #cover { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:16px; color:#fff; text-align:center; background:#262626; }
+  #cover[hidden] { display:none; }
+  #track { width:min(280px,70%); height:8px; border-radius:4px; background:#555; overflow:hidden; }
+  #bar { width:0; height:100%; background:#ff7ac0; }
+  .row { display:flex; flex-wrap:wrap; gap:8px 24px; align-items:center; justify-content:space-between; margin:14px 0 20px; }
+  kbd { font:600 14px ui-monospace,Consolas,monospace; border:1px solid var(--line); border-bottom-width:2px; background:#fff; border-radius:4px; padding:1px 7px; }
+  button { font:inherit; font-weight:600; color:#fff; background:var(--pink); border:0; border-radius:6px; padding:8px 16px; cursor:pointer; }
+  button:focus-visible, a:focus-visible { outline:3px solid #262626; outline-offset:2px; }
+  a { color:var(--pink); }
+  footer { border-top:1px solid var(--line); padding-top:14px; color:var(--soft); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ice Cream Delivery</h1>
+  <p>Pick up ice cream from the road and take it to a hungry monster. You can carry one at a time.</p>
+  <div id="stage">
+    <canvas id="unity-canvas" width="960" height="600" tabindex="-1" aria-label="Ice Cream Delivery game"></canvas>
+    <div id="cover">
+      <div id="status" role="status">Loading the game…</div>
+      <div id="track"><div id="bar"></div></div>
+    </div>
+  </div>
+  <div class="row">
+    <span><kbd>W</kbd> <kbd>S</kbd> drive &nbsp; <kbd>A</kbd> <kbd>D</kbd> turn &nbsp; Coffee jars make you faster until you crash.</span>
+    <button id="full" type="button" hidden>Full screen</button>
+  </div>
+  <footer>
+    Made in Unity by Omar Alamri. <a href="https://github.com/omar-swe-student/ice-cream-delivery">See the code on GitHub</a>.
+    Art: "Delivery Dash" asset pack, Copyright 2025 GameDev.tv (<a href="gamedev-tv-asset-licence.txt">licence</a>).
+  </footer>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  const say = text => { $("cover").hidden = false; $("track").hidden = true; $("track").style.display = "none"; $("status").textContent = text; };
+  if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+    say("This game needs a keyboard. Please open this page on a computer.");
+  } else {
+    const s = document.createElement("script");
+    s.src = "Build/web.loader.js";
+    s.onerror = () => say("The game could not load. Please refresh the page.");
+    s.onload = () => createUnityInstance($("unity-canvas"), {
+      arguments: [], dataUrl: "Build/web.data", frameworkUrl: "Build/web.framework.js", codeUrl: "Build/web.wasm",
+      streamingAssetsUrl: "StreamingAssets", companyName: "Omar Alamri", productName: "Ice Cream Delivery", productVersion: "1.0"
+    }, p => { $("bar").style.width = 100 * p + "%"; }).then(game => {
+      $("cover").hidden = true;
+      $("full").hidden = false;
+      $("full").onclick = () => { game.SetFullscreen(1); $("unity-canvas").focus(); };
+    }).catch(e => { console.error(e); say("The game could not start. It needs a recent browser with WebGL 2."); });
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>

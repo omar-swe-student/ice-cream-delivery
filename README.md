@@ -2,6 +2,10 @@
 
 A small top-down 2D driving game made in Unity. You drive an ice cream van around a neighbourhood, pick up ice cream from the road and deliver it to hungry monsters.
 
+**[Play it in your browser](https://omar-swe-student.github.io/ice-cream-delivery/)** (needs a computer with a keyboard)
+
+![The ice cream van carrying an ice cream towards a monster](docs/screenshot.png)
+
 ## How to play
 
 | Key | Action |
@@ -25,7 +29,9 @@ Built with Unity 6 (6000.2.0f1), C#, the Universal Render Pipeline (2D), Cinemac
 
 ## Opening the project
 
-The image files are not in this repository, because they belong to an art pack by GameDev.tv. The code, scene and prefabs are all here. To open the game with its art, copy the pack's images into `Assets/GameDev.tv - Delivery Dash Assets/` **before** opening the project in Unity, then open `Assets/Scenes/SampleScene.unity`.
+The separate image files are not in this repository, because they belong to an art pack by GameDev.tv. The code, scene and prefabs are all here. To open the game with its art, copy the pack's images into `Assets/GameDev.tv - Delivery Dash Assets/` **before** opening the project in Unity, then open `Assets/Scenes/SampleScene.unity`.
+
+The `docs` folder holds the web build that runs on GitHub Pages.
 
 ## Credits
 
